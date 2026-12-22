@@ -45,7 +45,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: "q2",
     order: 2,
     contextTag: "Di dalam kelas",
-    question: "Bagaimana kebiasaanmu mencatat materi ketika mengikuti kelas atau perkuliahan?",
+    question: "Bagaimana kebiasaanmu mencatat materi ketika mengikuti kelas?",
     description: "Bayangkan kondisi saat materi disampaikan cukup cepat.",
     illustrationKey: "q2-default",
     options: [

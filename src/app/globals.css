@@ -67,6 +67,7 @@
     var(--font-open-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading:
     var(--font-open-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: var(--font-handwriting), cursive, sans-serif;
   --font-mono: var(--font-system-mono);
 
   /* Radius (Quizlet-aligned + BelajarPas cards) */
