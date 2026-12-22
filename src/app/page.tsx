@@ -11,6 +11,7 @@ import { FaqSection } from "@/components/landing/faq-section";
 import { StylePreviewSection } from "@/components/landing/style-preview-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import StrokeText from "@/components/StrokeText";
 import { AnimatedContent } from "@/components/ui/animated-content";
 import { HOW_IT_WORKS_STEPS, LANDING_BENEFITS, LANDING_PROBLEMS } from "@/data/landing";
 
@@ -58,11 +59,61 @@ export default function HomePage() {
               distance={28}
               delay={0.08}
               duration={0.65}
-              className="flex w-full max-w-[480px] flex-col items-center text-center lg:items-start lg:text-left"
+              className="flex w-full max-w-[480px] flex-col items-center text-
+              
+               lg:items-start lg:text-left"
             >
-              <h1 className="text-[32px] font-bold leading-[1.16] tracking-tight text-brand-navy sm:text-[40px] lg:text-[44px] text-balance">
-                Kenali cara belajarmu, temukan cara{" "}
-                <span className="text-[#E68A2E]">berkembangmu!</span>
+              <h1
+                aria-label="Kenali cara belajarmu, temukan cara berkembangmu!"
+                className="stroke-text--lg-left flex w-full flex-col items-center text-center lg:items-start lg:text-left"
+              >
+                <StrokeText
+                  text="Kenali cara belajarmu,"
+                  fillColor="#282E3E"
+                  strokeColor="#4255FF"
+                  strokeWidth={1.3}
+                  drawDuration={0.95}
+                  fillDelay={0.12}
+                  stagger={0.03}
+                  fontSize={44}
+                  fontWeight={700}
+                  fontFamily="var(--font-open-sans), system-ui, sans-serif"
+                  letterSpacing={-0.8}
+                  trigger="mount"
+                  fillMode="wipe"
+                />
+                <StrokeText
+                  text="temukan cara"
+                  fillColor="#282E3E"
+                  strokeColor="#4255FF"
+                  strokeWidth={1.3}
+                  drawDuration={0.9}
+                  fillDelay={0.32}
+                  stagger={0.03}
+                  fontSize={44}
+                  fontWeight={700}
+                  fontFamily="var(--font-open-sans), system-ui, sans-serif"
+                  letterSpacing={-0.8}
+                  trigger="mount"
+                  fillMode="wipe"
+                  className="-mt-1.5"
+                />
+                <StrokeText
+                  text="berkembangmu!"
+                  fillColor="#E68A2E"
+                  strokeColor="#E68A2E"
+                  strokeWidth={1.4}
+                  drawDuration={1.0}
+                  fillDelay={0.5}
+                  stagger={0.035}
+                  fontSize={44}
+                  fontWeight={700}
+                  fontFamily="var(--font-open-sans), system-ui, sans-serif"
+                  letterSpacing={-0.8}
+                  trigger="mount"
+                  fillMode="wipe"
+                  className="-mt-1.5"
+                />
               </h1>
 
               <p className="mt-4 max-w-[38ch] text-base leading-relaxed text-text-secondary">
