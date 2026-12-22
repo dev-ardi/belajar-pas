@@ -1,26 +1,168 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @theme inline {
+  /* Brand */
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-slate: var(--brand-slate);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-light: var(--brand-purple-light);
+
+  /* Surfaces & Neutrals */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-brand: var(--surface-brand);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  /* Semantic & Interaction */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+
+  /* Borders & Focus */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Typography */
+  --font-sans: var(--font-system-sans);
+  --font-heading: var(--font-system-sans);
+  --font-mono: var(--font-system-mono);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Typography (DESIGN.md 4.1) */
+  --font-system-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-system-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Brand (DESIGN.md 3.1 & 15) */
+  --brand-navy: #27455c;
+  --brand-slate: #364153;
+  --brand-blue: #456dff;
+  --brand-purple: #9d62ff;
+  --brand-purple-light: #b689ff;
+
+  /* Supporting */
+  --success: #29cc57;
+  --warning: #ffa95a;
+  --destructive: #dc2626;
+
+  /* Background & Surfaces */
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f5f7fa;
+  --surface-brand: #27455c;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+
+  /* Text */
+  --foreground: #141414;
+  --text-primary: #141414;
+  --text-secondary: #4c4c4c;
+  --text-muted: #656565;
+
+  /* Interaction & Semantic */
+  --primary: #456dff;
+  --primary-foreground: #ffffff;
+  --secondary: #9d62ff;
+  --secondary-foreground: #ffffff;
+  --secondary-soft: #f3ebff;
+  --muted: #f1f3f6;
+  --muted-foreground: #656565;
+  --accent: #f5f7fa;
+  --accent-foreground: #27455c;
+  --ring: #456dff;
+
+  /* Borders */
+  --border: #e3e8ef;
+  --input: #dce2ea;
+
+  /* Radius (DESIGN.md 5.3 & 15) */
+  --radius: 0.625rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Native <details> FAQ progressive-enhancement disclosure animation */
+.faq-item summary {
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.24s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .faq-item .faq-chevron {
+    transition: transform 0.2s ease-out;
+  }
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
 }
