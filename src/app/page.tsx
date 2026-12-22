@@ -1,20 +1,30 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Compass, Layers, Lightbulb } from "lucide-react";
-import { HeroLearningIllustration } from "@/components/illustrations/landing-illustrations";
+import { ArrowRight, GraduationCap, ListChecks } from "lucide-react";
+import { BenefitCardIcon } from "@/components/illustrations/benefit-illustration";
+import { HeroAnimatedIllustration } from "@/components/illustrations/hero-animated-illustration";
+import { HowStepIcon } from "@/components/illustrations/how-it-works-illustration";
+import {
+  ProblemCardIcon,
+  ProblemStudentIllustration,
+} from "@/components/illustrations/problem-illustration";
 import { FaqSection } from "@/components/landing/faq-section";
 import { StylePreviewSection } from "@/components/landing/style-preview-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { AnimatedContent } from "@/components/ui/animated-content";
 import { HOW_IT_WORKS_STEPS, LANDING_BENEFITS, LANDING_PROBLEMS } from "@/data/landing";
 
-const BENEFIT_ICONS = [Compass, Layers, Lightbulb, BookOpen];
+const PROBLEM_ICON_VARIANTS = ["book", "map", "chart"] as const;
+const BENEFIT_ICON_VARIANTS = ["preference", "categories", "tips", "exploration"] as const;
+const STEP_ICON_VARIANTS = ["quiz", "identity", "insight"] as const;
 
-const BENEFIT_ACCENT_STYLES = {
-  blue: "bg-[#EEF2FF] text-primary",
-  purple: "bg-secondary-soft text-[#7C3AED]",
-  orange: "bg-[#FFF4E8] text-[#B45309]",
-  green: "bg-[#E9FAF0] text-[#15803D]",
-};
+const HERO_STRIP_ITEMS = [
+  { href: "#gaya-belajar", label: "Visual", dot: "bg-primary" },
+  { href: "#gaya-belajar", label: "Auditori", dot: "bg-secondary" },
+  { href: "#gaya-belajar", label: "Kinestetik", dot: "bg-warning" },
+  { href: "#cara-kerja", label: "8 Pertanyaan", dot: "bg-brand-navy" },
+  { href: "#faq", label: "Gratis & Tanpa Akun", dot: "bg-success" },
+];
 
 export default function HomePage() {
   return (
@@ -22,24 +32,48 @@ export default function HomePage() {
       <SiteHeader />
 
       <main id="konten-utama" className="flex-1">
-        {/* 1. Hero Section */}
-        <section className="py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto grid w-full max-w-[1160px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
-            <div className="space-y-6 lg:col-span-6">
-              <h1 className="text-[36px] font-bold leading-[1.14] tracking-tight text-brand-navy sm:text-[46px] lg:text-[52px] text-balance">
-                Kenali Cara Belajarmu, Temukan Cara Berkembangmu.
+        {/* 1. Hero Section — Pure white canvas, frameless animated SVG + concise copy */}
+        <section className="relative overflow-hidden bg-background py-10 sm:py-14 lg:flex lg:min-h-[calc(100svh-146px)] lg:items-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#EEF4FF] opacity-80"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-28 -left-24 size-64 rounded-full bg-green-mint opacity-90"
+          />
+
+          <div className="relative mx-auto flex w-full max-w-[1120px] flex-col items-center justify-between gap-10 px-5 sm:px-8 lg:flex-row lg:gap-14">
+            <AnimatedContent
+              trigger="mount"
+              distance={28}
+              duration={0.65}
+              className="w-full max-w-[360px] shrink-0 sm:max-w-[440px] lg:w-[480px] lg:max-w-[480px]"
+            >
+              <HeroAnimatedIllustration />
+            </AnimatedContent>
+
+            <AnimatedContent
+              trigger="mount"
+              distance={28}
+              delay={0.08}
+              duration={0.65}
+              className="flex w-full max-w-[480px] flex-col items-center text-center lg:items-start lg:text-left"
+            >
+              <h1 className="text-[32px] font-bold leading-[1.16] tracking-tight text-brand-navy sm:text-[40px] lg:text-[44px] text-balance">
+                Kenali cara belajarmu, temukan cara{" "}
+                <span className="text-[#E68A2E]">berkembangmu!</span>
               </h1>
 
-              <p className="max-w-[54ch] text-base leading-relaxed text-text-secondary sm:text-lg">
-                Setiap orang punya preferensi belajar yang berbeda. Kenali kecenderunganmu melalui
-                kuis interaktif singkat dan temukan cara belajar yang paling nyaman untuk kamu
-                eksplorasi.
+              <p className="mt-4 max-w-[38ch] text-base leading-relaxed text-text-secondary">
+                Kuis singkat 8 pertanyaan untuk bantu siswa SMA dan mahasiswa pilih cara belajar
+                yang paling nyaman.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="mt-7 flex w-full max-w-[340px] flex-col gap-3">
                 <Link
                   href="/quiz"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-px"
+                  className="inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-primary-foreground shadow-[0_2px_4px_0_rgba(40,46,62,0.1)] transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-px"
                 >
                   Mulai Kuis Gratis
                   <ArrowRight className="size-4" aria-hidden="true" />
@@ -47,155 +81,246 @@ export default function HomePage() {
 
                 <a
                   href="#cara-kerja"
-                  className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-border bg-background px-5 text-sm font-semibold text-brand-slate transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="inline-flex h-[50px] w-full items-center justify-center rounded-full border-[1.5px] border-primary/50 bg-background px-6 text-[15px] font-semibold text-primary transition-colors duration-150 hover:bg-lilac-wash/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-px"
                 >
                   Lihat Cara Kerja
                 </a>
               </div>
 
-              <p className="text-sm font-medium text-text-muted">
-                8 pertanyaan singkat &nbsp;•&nbsp; Estimasi 2–3 menit &nbsp;•&nbsp; Tanpa registrasi
-                akun
+              <p className="mt-4 text-xs font-medium text-text-muted sm:text-[13px]">
+                8 pertanyaan &nbsp;·&nbsp; 2–3 menit &nbsp;·&nbsp; Tanpa akun
               </p>
-            </div>
-
-            <div className="lg:col-span-6">
-              <HeroLearningIllustration />
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
-        {/* 2. Problem Statement */}
-        <section
-          id="masalah"
-          className="scroll-mt-20 border-y border-border bg-surface-muted py-16 sm:py-20"
-        >
-          <div className="mx-auto grid w-full max-w-[1160px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
-            <div className="lg:col-span-5">
-              <h2 className="text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl text-balance">
-                Belajar keras belum tentu terasa pas kalau caranya tidak cocok
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-text-secondary">
-                Banyak siswa SMA dan mahasiswa mencoba berbagai metode sekaligus tanpa tahu titik
-                awal yang paling sesuai dengan ritme belajar mereka sendiri.
-              </p>
-            </div>
+        {/* Hero Bottom Anchor Strip */}
+        <div className="border-y border-border bg-background">
+          <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 py-4 sm:px-8">
+            {HERO_STRIP_ITEMS.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.05em] uppercase text-text-muted transition-colors hover:text-brand-navy focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                <span aria-hidden="true" className={`size-2.5 rounded-full ${item.dot}`} />
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
 
-            <div className="divide-y divide-border border-t border-border lg:col-span-7 lg:border-t-0">
-              {LANDING_PROBLEMS.map((problem) => (
-                <div key={problem.id} className="py-5 first:pt-0 last:pb-0">
-                  <h3 className="text-base font-semibold text-brand-navy sm:text-lg">
-                    {problem.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-text-secondary sm:text-[15px]">
-                    {problem.description}
+        {/* 2. Problem Statement — Single white card over Soft Mint Green (#EAF9F0) */}
+        <section id="masalah" className="scroll-mt-20 bg-green-mint py-14 sm:py-20">
+          <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
+            <AnimatedContent distance={48} duration={0.7} threshold={0.12}>
+              <div className="rounded-[24px] border border-border bg-background p-6 shadow-[0_4px_16px_0_rgba(40,46,62,0.1)] sm:p-10 lg:p-12">
+                <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                  <div className="space-y-4 lg:col-span-5">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF3E6] px-3.5 py-1.5 text-xs font-bold text-[#C26410]">
+                      <span aria-hidden="true" className="size-2 rounded-full bg-[#E68A2E]" />
+                      Kenapa BelajarPas?
+                    </span>
+
+                    <h2 className="text-[26px] font-bold leading-[1.2] tracking-tight text-brand-navy sm:text-[32px] text-balance">
+                      Belajar keras belum tentu pas kalau{" "}
+                      <span className="relative inline-block text-[#E68A2E]">
+                        caranya tidak cocok
+                        <svg
+                          viewBox="0 0 220 12"
+                          fill="none"
+                          aria-hidden="true"
+                          className="mt-0.5 block h-2.5 w-full"
+                        >
+                          <path
+                            d="M3 8.5C58 2.5 162 2 217 7.5"
+                            stroke="#FFA95A"
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                    </h2>
+
+                    <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
+                      Banyak pelajar mencoba banyak metode sekaligus tanpa tahu titik awal yang pas
+                      dengan ritme belajarnya.
+                    </p>
+
+                    <div className="max-w-[320px] pt-1">
+                      <ProblemStudentIllustration />
+                    </div>
+                  </div>
+
+                  <AnimatedContent
+                    distance={30}
+                    duration={0.6}
+                    stagger={0.08}
+                    threshold={0.15}
+                    className="space-y-4 lg:col-span-7"
+                  >
+                    {LANDING_PROBLEMS.map((problem, index) => (
+                      <div
+                        key={problem.id}
+                        className="flex flex-col gap-4 rounded-[16px] border border-border bg-surface-muted/50 p-5 sm:flex-row sm:items-center sm:gap-5"
+                      >
+                        <ProblemCardIcon variant={PROBLEM_ICON_VARIANTS[index] ?? "book"} />
+
+                        <div className="min-w-0 flex-1 space-y-1 sm:border-l sm:border-border sm:pl-5">
+                          <h3 className="text-base font-bold leading-snug text-brand-navy">
+                            {problem.title}
+                          </h3>
+                          <p className="text-sm leading-relaxed text-text-secondary">
+                            {problem.description}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </AnimatedContent>
+                </div>
+              </div>
+            </AnimatedContent>
+          </div>
+        </section>
+
+        {/* 3. Benefits — Single white card over BelajarPas Green (#29CC57) */}
+        <section id="manfaat" className="scroll-mt-20 bg-green-brand py-14 sm:py-20">
+          <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
+            <AnimatedContent distance={48} duration={0.7} threshold={0.12}>
+              <div className="rounded-[24px] border border-border bg-background p-6 shadow-[0_4px_16px_0_rgba(40,46,62,0.1)] sm:p-10 lg:p-12">
+                <div className="mx-auto max-w-2xl text-center">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF4FF] px-4 py-1.5 text-xs font-bold text-primary">
+                    <GraduationCap className="size-4" aria-hidden="true" />
+                    Apa yang kamu dapatkan?
+                  </span>
+
+                  <h2 className="mt-4 text-[26px] font-bold leading-[1.2] tracking-tight text-brand-navy sm:text-[32px] lg:text-[36px] text-balance">
+                    Apa yang kamu dapatkan dari <span className="text-primary">BelajarPas</span>
+                  </h2>
+
+                  <p className="mx-auto mt-2.5 max-w-[46ch] text-sm leading-relaxed text-text-secondary sm:text-base">
+                    Ringkas, terarah, dan langsung bisa dipraktikkan hari ini.
                   </p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* 3. Benefits / Value Proposition */}
-        <section id="manfaat" className="scroll-mt-20 py-16 sm:py-20">
-          <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8 lg:px-10">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl text-balance">
-                Apa yang kamu dapatkan dari BelajarPas
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-text-secondary">
-                Dirancang ringkas dan terarah agar kamu langsung membawa pulang gambaran belajar
-                yang bisa dipraktikkan hari ini.
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
-              {LANDING_BENEFITS.map((benefit, index) => {
-                const Icon = BENEFIT_ICONS[index];
-                return (
-                  <div
-                    key={benefit.id}
-                    className="rounded-[14px] border border-border bg-background p-6 transition-colors duration-150 hover:border-brand-navy/25"
-                  >
-                    <div
-                      className={`inline-flex size-10 items-center justify-center rounded-[10px] ${BENEFIT_ACCENT_STYLES[benefit.accent]}`}
-                    >
-                      <Icon className="size-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="mt-4 text-lg font-semibold text-brand-navy">{benefit.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-text-secondary sm:text-[15px]">
-                      {benefit.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 4. How It Works */}
-        <section
-          id="cara-kerja"
-          className="scroll-mt-20 border-y border-border bg-surface-muted py-16 sm:py-20"
-        >
-          <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8 lg:px-10">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl text-balance">
-                Cara kerja kuis dalam 3 langkah sederhana
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-text-secondary">
-                Tidak perlu login atau mengisi survei panjang. Ikuti alurnya dari awal hingga
-                rekomendasi siap dibaca.
-              </p>
-            </div>
-
-            <ol className="mt-10 grid gap-6 md:grid-cols-3">
-              {HOW_IT_WORKS_STEPS.map((item) => (
-                <li
-                  key={item.step}
-                  className="relative rounded-[14px] border border-border bg-background p-6"
+                <AnimatedContent
+                  distance={30}
+                  duration={0.6}
+                  stagger={0.08}
+                  threshold={0.15}
+                  className="mt-9 grid gap-4 md:grid-cols-2"
                 >
-                  <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-md bg-brand-navy px-2.5 text-xs font-bold tabular-nums text-white">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-4 text-lg font-semibold text-brand-navy">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-text-secondary sm:text-[15px]">
-                    {item.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
+                  {LANDING_BENEFITS.map((benefit, index) => (
+                    <div
+                      key={benefit.id}
+                      className="flex flex-col gap-4 rounded-[18px] border border-border bg-surface-muted/45 p-5 sm:flex-row sm:items-center"
+                    >
+                      <BenefitCardIcon variant={BENEFIT_ICON_VARIANTS[index] ?? "preference"} />
+
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <h3 className="text-base font-bold leading-snug text-brand-navy sm:text-[17px]">
+                          {benefit.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-text-secondary">
+                          {benefit.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </AnimatedContent>
+              </div>
+            </AnimatedContent>
           </div>
         </section>
 
-        {/* 5. Learning Style Preview */}
+        {/* 4. How It Works — Single white card over Lilac Wash (#EDEFFF) */}
+        <section id="cara-kerja" className="scroll-mt-20 bg-lilac-wash py-14 sm:py-20">
+          <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
+            <AnimatedContent distance={48} duration={0.7} threshold={0.12}>
+              <div className="rounded-[24px] border border-border bg-background p-6 shadow-[0_4px_16px_0_rgba(40,46,62,0.1)] sm:p-10 lg:p-12">
+                <div className="mx-auto max-w-2xl text-center">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF4FF] px-4 py-1.5 text-xs font-bold text-primary">
+                    <ListChecks className="size-4" aria-hidden="true" />
+                    Cara Kerja
+                  </span>
+
+                  <h2 className="mt-4 text-[26px] font-bold leading-[1.2] tracking-tight text-brand-navy sm:text-[32px] lg:text-[36px] text-balance">
+                    Selesai dalam <span className="text-primary">3 langkah singkat</span>
+                  </h2>
+
+                  <p className="mx-auto mt-2.5 max-w-[44ch] text-sm leading-relaxed text-text-secondary sm:text-base">
+                    Tanpa login—ikuti alurnya sampai rekomendasi siap kamu coba.
+                  </p>
+                </div>
+
+                <AnimatedContent
+                  distance={30}
+                  duration={0.6}
+                  stagger={0.08}
+                  threshold={0.15}
+                  className="mt-9 grid gap-4 md:grid-cols-3"
+                >
+                  {HOW_IT_WORKS_STEPS.map((item, index) => (
+                    <div
+                      key={item.step}
+                      className="flex flex-col gap-4 rounded-[18px] border border-border bg-surface-muted/45 p-5"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <HowStepIcon variant={STEP_ICON_VARIANTS[index] ?? "quiz"} />
+                        <span className="inline-flex h-7 items-center rounded-full bg-brand-navy px-3 text-xs font-bold tabular-nums text-white">
+                          Langkah {item.step}
+                        </span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <h3 className="text-base font-bold text-brand-navy sm:text-[17px]">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-text-secondary">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </AnimatedContent>
+              </div>
+            </AnimatedContent>
+          </div>
+        </section>
+
+        {/* 5. Learning Style Preview — Single white card over Fresh Sage Green (#D5F5E0) */}
         <StylePreviewSection />
 
-        {/* 6. FAQ */}
+        {/* 6. FAQ — Single white card over Chalk Canvas (#F6F7FB) */}
         <FaqSection />
 
-        {/* 7. Final CTA */}
-        <section className="py-16 sm:py-20">
-          <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8 lg:px-10">
-            <div className="flex flex-col items-start justify-between gap-8 rounded-[20px] bg-surface-brand px-7 py-10 text-white sm:px-12 sm:py-14 lg:flex-row lg:items-center">
-              <div className="max-w-xl space-y-3">
-                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl text-balance">
-                  Yuk, Kenali Preferensi Belajarmu!
-                </h2>
-                <p className="text-base leading-relaxed text-white/80">
-                  Jawab 8 pertanyaan singkat sekarang dan temukan kombinasi aktivitas belajar yang
-                  paling nyaman untuk dicoba pada sesi belajarmu berikutnya.
-                </p>
-              </div>
+        {/* 7. Final CTA — Single white card over Deep BelajarPas Green (#1FA847) */}
+        <section className="bg-green-deep py-14 sm:py-20">
+          <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
+            <AnimatedContent distance={48} duration={0.7} threshold={0.12}>
+              <div className="flex flex-col items-start justify-between gap-6 rounded-[24px] border border-border bg-background p-7 shadow-[0_4px_16px_0_rgba(40,46,62,0.1)] sm:p-10 lg:flex-row lg:items-center lg:p-12">
+                <div className="max-w-xl space-y-2">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF9F0] px-3.5 py-1 text-xs font-bold text-[#15803D]">
+                    <span aria-hidden="true" className="size-2 rounded-full bg-success" />
+                    Gratis · 2–3 Menit
+                  </span>
+                  <h2 className="text-2xl font-bold tracking-tight text-brand-navy sm:text-[32px] text-balance">
+                    Siap kenali preferensi belajarmu?
+                  </h2>
+                  <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
+                    Jawab 8 pertanyaan singkat sekarang dan dapatkan tips belajar yang pas.
+                  </p>
+                </div>
 
-              <Link
-                href="/quiz"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-px"
-              >
-                Mulai Kuis Sekarang
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
+                <Link
+                  href="/quiz"
+                  className="inline-flex h-[50px] shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-7 text-[15px] font-semibold text-primary-foreground shadow-[0_2px_4px_0_rgba(40,46,62,0.1)] transition-[transform,background-color] duration-150 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-px"
+                >
+                  Mulai Kuis Sekarang
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </AnimatedContent>
           </div>
         </section>
       </main>

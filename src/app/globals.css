@@ -3,7 +3,24 @@
 @import "shadcn/tailwind.css";
 
 @theme inline {
-  /* Brand */
+  /* Quizlet-Aligned BelajarPas Brand Tokens */
+  --color-iris-bolt: var(--color-iris-bolt);
+  --color-ink-charcoal: var(--color-ink-charcoal);
+  --color-deep-indigo: var(--color-deep-indigo);
+  --color-slate-veil: var(--color-slate-veil);
+  --color-fog-mist: var(--color-fog-mist);
+  --color-chalk-canvas: var(--color-chalk-canvas);
+  --color-paper-white: var(--color-paper-white);
+  --color-lilac-wash: var(--color-lilac-wash);
+  --color-mist-border: var(--color-mist-border);
+
+  /* Green Section Backgrounds (Derived from DESIGN.md #29CC57) */
+  --color-green-brand: var(--surface-green-brand);
+  --color-green-mint: var(--surface-green-mint);
+  --color-green-sage: var(--surface-green-sage);
+  --color-green-deep: var(--surface-green-deep);
+
+  /* Brand Aliases (Backward Compatible Across /quiz & /quiz/result) */
   --color-brand-navy: var(--brand-navy);
   --color-brand-slate: var(--brand-slate);
   --color-brand-blue: var(--brand-blue);
@@ -46,30 +63,47 @@
   --color-ring: var(--ring);
 
   /* Typography */
-  --font-sans: var(--font-system-sans);
-  --font-heading: var(--font-system-sans);
+  --font-sans:
+    var(--font-open-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading:
+    var(--font-open-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-system-mono);
 
-  /* Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  /* Radius (Quizlet-aligned + BelajarPas cards) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
   --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-xl: 24px;
 }
 
 :root {
-  /* Typography (DESIGN.md 4.1) */
-  --font-system-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typography */
   --font-system-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Brand (DESIGN.md 3.1 & 15) */
-  --brand-navy: #27455c;
-  --brand-slate: #364153;
-  --brand-blue: #456dff;
+  /* Quizlet Style Reference Core Palette */
+  --color-iris-bolt: #4255ff;
+  --color-ink-charcoal: #282e3e;
+  --color-deep-indigo: #2e3856;
+  --color-slate-veil: #586380;
+  --color-fog-mist: #939bb4;
+  --color-chalk-canvas: #f6f7fb;
+  --color-paper-white: #ffffff;
+  --color-lilac-wash: #edefff;
+  --color-mist-border: #d9dde8;
+
+  /* BelajarPas Green Section Backgrounds (Anchored to #29CC57) */
+  --surface-green-brand: #29cc57;
+  --surface-green-mint: #eaf9f0;
+  --surface-green-sage: #d5f5e0;
+  --surface-green-deep: #1fa847;
+
+  /* Brand & Supporting Tokens */
+  --brand-navy: #282e3e;
+  --brand-slate: #2e3856;
+  --brand-blue: #4255ff;
   --brand-purple: #9d62ff;
   --brand-purple-light: #b689ff;
 
-  /* Supporting */
   --success: #29cc57;
   --warning: #ffa95a;
   --destructive: #dc2626;
@@ -77,41 +111,45 @@
   /* Background & Surfaces */
   --background: #ffffff;
   --surface: #ffffff;
-  --surface-muted: #f5f7fa;
-  --surface-brand: #27455c;
+  --surface-muted: #f6f7fb;
+  --surface-brand: #282e3e;
   --card: #ffffff;
-  --card-foreground: #141414;
+  --card-foreground: #282e3e;
   --popover: #ffffff;
-  --popover-foreground: #141414;
+  --popover-foreground: #282e3e;
 
   /* Text */
-  --foreground: #141414;
-  --text-primary: #141414;
-  --text-secondary: #4c4c4c;
-  --text-muted: #656565;
+  --foreground: #282e3e;
+  --text-primary: #282e3e;
+  --text-secondary: #2e3856;
+  --text-muted: #586380;
 
   /* Interaction & Semantic */
-  --primary: #456dff;
+  --primary: #4255ff;
   --primary-foreground: #ffffff;
   --secondary: #9d62ff;
   --secondary-foreground: #ffffff;
-  --secondary-soft: #f3ebff;
-  --muted: #f1f3f6;
-  --muted-foreground: #656565;
-  --accent: #f5f7fa;
-  --accent-foreground: #27455c;
-  --ring: #456dff;
+  --secondary-soft: #edefff;
+  --muted: #f6f7fb;
+  --muted-foreground: #586380;
+  --accent: #edefff;
+  --accent-foreground: #282e3e;
+  --ring: #4255ff;
 
   /* Borders */
-  --border: #e3e8ef;
-  --input: #dce2ea;
+  --border: #d9dde8;
+  --input: #d9dde8;
 
-  /* Radius (DESIGN.md 5.3 & 15) */
-  --radius: 0.625rem;
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  /* Elevation (Quizlet single soft shadow) */
+  --shadow-sm: 0 2px 4px 0 rgba(40, 46, 62, 0.1);
+  --shadow-md: 0 4px 16px 0 rgba(40, 46, 62, 0.1);
+
+  /* Radius */
+  --radius: 0.5rem;
+  --radius-sm: 4px;
+  --radius-md: 8px;
   --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-xl: 24px;
 }
 
 @layer base {
@@ -165,4 +203,80 @@
 
 .faq-item[open] .faq-chevron {
   transform: rotate(180deg);
+}
+
+/* Hero Animated SVG — compositor-only transforms, opt-in for non-reduced motion */
+@keyframes hero-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0) rotate(2deg);
+  }
+}
+
+@keyframes hero-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0) rotate(-2.5deg);
+  }
+}
+
+@keyframes hero-float-center {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes hero-bar-wave {
+  0%,
+  100% {
+    transform: scaleY(0.75);
+  }
+  50% {
+    transform: scaleY(1.18);
+  }
+}
+
+.hero-svg-part {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-float-a {
+    animation: hero-float-a 5.4s ease-in-out infinite;
+  }
+  .hero-float-b {
+    animation: hero-float-b 6.1s ease-in-out infinite;
+  }
+  .hero-float-a-delayed {
+    animation: hero-float-a 5.8s ease-in-out -2.4s infinite;
+  }
+  .hero-float-b-delayed {
+    animation: hero-float-b 5.2s ease-in-out -1.6s infinite;
+  }
+  .hero-float-center {
+    animation: hero-float-center 4.6s ease-in-out infinite;
+  }
+  .hero-bar-1 {
+    animation: hero-bar-wave 1.8s ease-in-out infinite;
+  }
+  .hero-bar-2 {
+    animation: hero-bar-wave 1.8s ease-in-out -0.45s infinite;
+  }
+  .hero-bar-3 {
+    animation: hero-bar-wave 1.8s ease-in-out -0.9s infinite;
+  }
+  .hero-bar-4 {
+    animation: hero-bar-wave 1.8s ease-in-out -1.35s infinite;
+  }
 }
